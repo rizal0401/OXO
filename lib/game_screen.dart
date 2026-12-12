@@ -475,7 +475,7 @@ class _GameScreenState extends State<GameScreen>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final boardSize = (size.width < size.height ? size.width : size.height) * 0.88;
+    final maxBoardSize = (size.width < size.height ? size.width : size.height) * 0.88;
     final nextSymbol = widget.gameMode == GameMode.vsBot && _game.isGameOver
         ? (_playerSymbol == 'X' ? 'O' : 'X')
         : _playerSymbol;
@@ -494,27 +494,35 @@ class _GameScreenState extends State<GameScreen>
             body: SafeArea(
               child: Column(
                 children: [
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   _buildTopAppBar(nextSymbol),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   _buildModeToggle(),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   _buildScoreBoard(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   _buildTurnIndicator(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   Expanded(
-                    child: Center(
-                      child: SlideTransition(
-                        position: _boardShakeAnimation,
-                        child: _buildBoard(boardSize),
-                      ),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final minSide = constraints.maxWidth < constraints.maxHeight
+                            ? constraints.maxWidth
+                            : constraints.maxHeight;
+                        final fittedSize = minSide < maxBoardSize ? minSide : maxBoardSize;
+                        return Center(
+                          child: SlideTransition(
+                            position: _boardShakeAnimation,
+                            child: _buildBoard(fittedSize.clamp(0.0, maxBoardSize)),
+                          ),
+                        );
+                      },
                     ),
                   ),
                   _buildStatusArea(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   _buildResetButton(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 18),
                 ],
               ),
             ),

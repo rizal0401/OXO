@@ -305,7 +305,7 @@ class _UltimateGameScreenState extends State<UltimateGameScreen>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final boardSize = (size.width < size.height ? size.width : size.height) * 0.95;
+    final maxBoardSize = (size.width < size.height ? size.width : size.height) * 0.95;
     final nextSymbol = widget.gameMode == GameMode.ultimateVsBot && _game.isGameOver
         ? (_playerSymbol == 'X' ? 'O' : 'X')
         : _playerSymbol;
@@ -324,23 +324,31 @@ class _UltimateGameScreenState extends State<UltimateGameScreen>
             body: SafeArea(
               child: Column(
                 children: [
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   _buildTopAppBar(nextSymbol),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   _buildScoreBoard(),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   _buildTurnIndicator(),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   Expanded(
-                    child: Center(
-                      child: SlideTransition(
-                        position: _boardShakeAnimation,
-                        child: _buildUltimateBoard(boardSize),
-                      ),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final minSide = constraints.maxWidth < constraints.maxHeight
+                            ? constraints.maxWidth
+                            : constraints.maxHeight;
+                        final fittedSize = minSide < maxBoardSize ? minSide : maxBoardSize;
+                        return Center(
+                          child: SlideTransition(
+                            position: _boardShakeAnimation,
+                            child: _buildUltimateBoard(fittedSize.clamp(0.0, maxBoardSize)),
+                          ),
+                        );
+                      },
                     ),
                   ),
                   _buildStatusArea(),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   _buildResetButton(),
                   const SizedBox(height: 12),
                 ],
