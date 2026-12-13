@@ -1,12 +1,12 @@
 {
-  "projectId": "gen-lang-client-0930756759",
-  "appId": "1:45674015005:web:93a2a7328c5901b53b99f4",
-  "apiKey": "AIzaSyB9lIE4KYr86uHT_75WKeNeE7eg4JQWkk8",
-  "authDomain": "gen-lang-client-0930756759.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-oxo-737e3d75-b76d-4865-a85e-97900dfcc2ef",
-  "storageBucket": "gen-lang-client-0930756759.firebasestorage.app",
-  "messagingSenderId": "45674015005",
+  "projectId": "weighty-house-vc43l",
+  "appId": "1:320286383883:web:744d407a15c958741b8c0e",
+  "apiKey": "AIzaSyD1j_YmxyS2oF9DaDrJMwHITMDkV68Dfkg",
+  "authDomain": "weighty-house-vc43l.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-oxo-5612a886-eac7-4182-866a-d39ec8f0e38b",
+  "storageBucket": "weighty-house-vc43l.firebasestorage.app",
+  "messagingSenderId": "320286383883",
   "measurementId": "",
-  "oAuthClientId": "45674015005-57t7i4i2k3gdonirb6pdfvsuevrk7ddm.apps.googleusercontent.com",
+  "oAuthClientId": "320286383883-b696avkfi3sirt5j7p90d4qefs0ljd09.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }
