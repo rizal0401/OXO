@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --oxo-bg: #F4F6FB;
+  --oxo-surface: #FFFFFF;
+  --oxo-surface-muted: #EEF2FA;
+  --oxo-border: #D8DFEE;
+  --oxo-text: #14162B;
+  --oxo-text-secondary: #4B516E;
+  --oxo-text-muted: #6B728E;
+  --oxo-accent-x: #5548E8;
+  --oxo-accent-o: #E03E65;
+  --oxo-accent-online: #008BA3;
+  --oxo-accent-ultimate: #16A34A;
+}
+
+.dark {
+  --oxo-bg: #12121F;
+  --oxo-surface: #1E1E30;
+  --oxo-surface-muted: #25253B;
+  --oxo-border: #2E2E45;
+  --oxo-text: #FFFFFF;
+  --oxo-text-secondary: #B9BCD2;
+  --oxo-text-muted: #8E93B0;
+  --oxo-accent-x: #6C63FF;
+  --oxo-accent-o: #FF6584;
+  --oxo-accent-online: #00E5FF;
+  --oxo-accent-ultimate: #00E676;
+}
